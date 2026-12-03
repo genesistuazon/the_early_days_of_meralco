@@ -1,0 +1,41 @@
+/* home.css - index.html */
+
+.home-copy{
+  position:absolute;left:0;top:50%;transform:translateY(-50%);
+  z-index:2;max-width:46%;
+}
+.home-copy .kicker{font-size:clamp(9px,.9vw,14px);letter-spacing:.06em;text-transform:uppercase}
+.home-title{
+  font-family:var(--f-title);font-weight:900;text-transform:uppercase;
+  font-size:clamp(38px,6.4vw,104px);line-height:.93;letter-spacing:-.045em;
+  margin:.22em 0 .5em;color:var(--ink);
+}
+.home-tram{
+  position:absolute;right:-4.4%;bottom:-4.4%;
+  width:min(110%, calc((100vh - 130px) * 1.14));
+  width: 60%;
+  height:auto;filter:drop-shadow(0 12px 14px rgba(40,25,10,.22));
+  will-change:transform;
+}
+
+/* --- START: tram swooshes right, text swooshes left --- */
+.is-swooshing .home-tram{animation:tramOut 1s cubic-bezier(.55,0,.85,.35) forwards}
+.is-swooshing .home-copy{animation:copyOut .9s cubic-bezier(.55,0,.85,.35) forwards}
+@keyframes tramOut{
+  0%{transform:translateX(0)}
+  16%{transform:translateX(-2.5%)}
+  100%{transform:translateX(125%);filter:blur(3px)}
+}
+@keyframes copyOut{
+  0%{transform:translate(0,-50%)}
+  16%{transform:translate(1.5%,-50%)}
+  100%{transform:translate(-135%,-50%);opacity:.1}
+}
+
+@media (max-width:900px){
+  .home-main{min-height:78vh}
+  .home-copy{max-width:100%;top:6%;transform:none}
+  .home-tram{width:112%;right:-14%;bottom:-2%}
+  .is-swooshing .home-copy{animation-name:copyOutM}
+  @keyframes copyOutM{to{transform:translateX(-135%);opacity:.1}}
+}

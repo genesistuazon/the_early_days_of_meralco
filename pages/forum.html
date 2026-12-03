@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forum | The Early Days of Meralco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Playfair+Display:wght@700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/forum.css">
+</head>
+<body class="">
+<div class="frame-lines" aria-hidden="true"></div>
+<div class="page page--fit">
+  <script src="../js/header.js" data-root="../"></script>
+  <main class="forum-main">
+    <h1 class="forum-question" id="question">[Question]</h1>
+    <p class="forum-banner" id="banner"></p>
+    <div class="wall">
+      <article class="note note--left"   id="note-left"><div class="note__paper"></div><div class="note__body"></div></article>
+      <article class="note note--center" id="note-center"><div class="note__paper"></div><div class="note__body"></div></article>
+      <article class="note note--right"  id="note-right"><div class="note__paper"></div><div class="note__body"></div></article>
+      <div class="forum-controls">
+        <button class="btn btn--sm btn--cream is-hidden" id="prev" type="button">Prev</button>
+        <button class="btn btn--sm btn--cream" id="write" type="button">Write a note</button>
+        <button class="btn btn--sm is-hidden" id="next" type="button">Next</button>
+      </div>
+    </div>
+  </main>
+  <div class="composer" id="composer" role="dialog" aria-modal="true" aria-label="Write a sticky note">
+    <div class="composer__sheet">
+      <div class="composer__paper"></div>
+      <form class="composer__form" id="c-form" autocomplete="off">
+        <textarea id="c-text" placeholder="Write your answer here&hellip;" aria-label="Your answer"></textarea>
+        <input id="c-name" type="text" maxlength="30" placeholder="Your name or nickname (optional)" aria-label="Name (optional)">
+        <input class="hp" id="c-hp" type="text" tabindex="-1" aria-hidden="true">
+        <div class="composer__meta"><span id="c-count">0 / 240</span><span class="composer__error" id="c-error" role="alert"></span></div>
+        <div class="composer__actions">
+          <button class="btn btn--sm btn--cream" id="c-cancel" type="button">Cancel</button>
+          <button class="btn btn--sm" id="c-post" type="submit">Post note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/notes-store.js"></script>
+<script src="../js/nav.js"></script>
+<script src="../js/forum.js"></script>
+</body>
+</html>

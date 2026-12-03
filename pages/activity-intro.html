@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Activity | The Early Days of Meralco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Playfair+Display:wght@700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/activity.css">
+</head>
+<body class="">
+<div class="frame-lines" aria-hidden="true"></div>
+<div class="page page--fit">
+  <script src="../js/header.js" data-root="../"></script>
+  <main class="split">
+    <section class="copy">
+      <p class="kicker">Game mechanics</p>
+      <h1 class="title">How to Ride</h1>
+      <p class="dropcap">Welcome aboard! Your journey through Meralco&rsquo;s earliest years (1903&ndash;1906) is a ride on a tranvia with three stations: Pre-establishment, Establishment, and Expansion.</p>
+      <p>At every station you will watch a short explainer video and then try a mini activity before the tram rolls on to the next stop. There are no tickets to buy &mdash; just keep riding until you reach your destination.</p>
+      <div class="actions is-hidden" id="outcome-actions">
+        <button class="btn btn--sm btn--wrap" id="try-another" type="button">Try another mode of transportation!</button>
+        <button class="btn btn--sm btn--cream" data-go="transition-1.html" type="button">Start your journey!</button>
+      </div>
+    </section>
+    <div class="split__right">
+      <div class="card act-card" id="act-card">
+        <div id="question-view">
+          <p class="kicker">But wait&hellip;</p>
+          <h2>How would you reach your destination?</h2>
+          <p>Imagine you are a worker living in Sampaloc who needs to travel to the commercial district of Binondo. There are no electric streetcars, jeepneys, or modern buses.</p>
+          <div class="choices">
+            <button class="choice" data-mode="walk" type="button">Walk</button>
+            <button class="choice" data-mode="carriage" type="button">Ride a horse-drawn carriage</button>
+            <button class="choice" data-mode="tranvia" type="button">Ride a horse-drawn tranvia</button>
+          </div>
+        </div>
+        <div id="outcome-view" class="is-hidden" aria-live="polite"></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../js/nav.js"></script>
+<script src="../js/activity-intro.js"></script>
+</body>
+</html>
