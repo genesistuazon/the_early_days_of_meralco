@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 1 Activity | The Early Days of Meralco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Playfair+Display:wght@700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/activity-1.css">
+</head>
+<body>
+<div class="frame-lines" aria-hidden="true"></div>
+<div class="page page--fit">
+  <script src="../js/header.js" data-root="../"></script>
+
+  <main class="escolta" id="escolta" data-state="pick">
+
+    <!-- LEFT: explanation pops up here after a click; "congratulations" shows when all 5 are revealed -->
+    <section class="escolta__left">
+      <div class="panel" id="panel" hidden>
+        <h1 class="panel__title" id="panel-title"></h1>
+        <p class="panel__text" id="panel-text"></p>
+        <button class="btn" id="panel-continue" type="button">Continue</button>
+      </div>
+      <div class="panel panel--done" id="done" hidden>
+        <p class="done__text">Congratulations! You have unveiled the mystery! You can now proceed to the next station.</p>
+        <button class="btn" data-go="transition-2.html" type="button">Next station</button>
+      </div>
+    </section>
+
+    <!-- RIGHT: the photo card -->
+    <section class="escolta__card card">
+      <p class="caption" id="caption">Curious about the masked parts of the photo? Click it to unveil the mystery&hellip;.</p>
+      <div class="photo-wrap">
+        <div class="photo" id="photo">
+          <!-- layer 0: the original photo -->
+          <img class="base" src="../assets/images/escolta/base.jpg" alt="Escolta, Manila in the early 20th century: horse-drawn carriages, a tram, utility poles and shops along a busy street" draggable="false">
+          <!-- layers 1-5: black masks (each one is removed when clicked) -->
+        <img class="mask" data-spot="tram" src="../assets/images/escolta/mask-tram.webp" alt="" draggable="false">
+        <img class="mask" data-spot="building" src="../assets/images/escolta/mask-building.webp" alt="" draggable="false">
+        <img class="mask" data-spot="poles" src="../assets/images/escolta/mask-poles.webp" alt="" draggable="false">
+        <img class="mask" data-spot="carriage" src="../assets/images/escolta/mask-carriage.webp" alt="" draggable="false">
+        <img class="mask" data-spot="people" src="../assets/images/escolta/mask-people.webp" alt="" draggable="false">
+          <!-- IMAGE MAP: invisible clickable shapes traced from each mask (same 1020 x 1057 coordinate box as the photo) -->
+          <svg class="hotspots" viewBox="0 0 1020 1057" preserveAspectRatio="none" aria-label="Hidden parts of the photo">
+        <path class="hotspot" data-spot="tram" style="--pad:16" tabindex="0" role="button" aria-label="Reveal hidden part: The tram"
+              d="M387 728 L349 726 L342 724 L334 677 L336 621 L346 608 L346 596 L352 592 L370 590 L382 582 L376 538 L364 498 L366 494 L369 494 L370 496 L380 530 L386 577 L397 572 L410 574 L415 576 L434 593 L442 608 L444 635 L448 647 L440 676 L436 707 L428 721 L418 726 L387 728Z M368 844 L364 843 L365 840 L406 820 L452 786 L456 787 L456 790 L452 794 L417 820 L368 844Z M189 838 L186 837 L187 832 L224 820 L256 804 L260 806 L257 810 L238 820 L189 838Z M194 874 L190 873 L192 868 L226 856 L256 840 L260 843 L257 846 L233 858 L194 874Z M210 918 L206 917 L206 912 L273 884 L277 884 L280 886 L275 890 L240 904 L210 918Z M209 966 L206 964 L207 960 L232 952 L257 942 L314 916 L318 916 L320 918 L316 922 L276 940 L240 956 L209 966Z M109 956 L106 955 L108 950 L135 938 L140 940 L139 944 L109 956Z M80 964 L78 963 L79 958 L93 954 L98 954 L97 958 L80 964Z M4 990 L0 990 L0 986 L33 976 L61 964 L66 966 L63 970 L44 978 L4 990Z"/>
+        <path class="hotspot" data-spot="building" style="--pad:4" tabindex="0" role="button" aria-label="Reveal hidden part: The building"
+              d="M1019 906 L951 840 L866 766 L669 604 L662 600 L658 541 L630 512 L618 410 L590 389 L591 384 L648 353 L648 348 L640 347 L640 322 L656 311 L658 288 L662 290 L668 304 L684 290 L686 266 L690 268 L694 279 L696 280 L716 264 L719 236 L723 236 L724 240 L734 248 L753 234 L760 227 L762 220 L765 192 L770 193 L772 204 L779 210 L812 184 L818 170 L818 144 L821 142 L826 143 L826 150 L830 158 L837 164 L856 152 L908 110 L922 96 L930 69 L932 47 L935 44 L957 66 L976 70 L987 76 L1018 77 L1019 906Z"/>
+        <path class="hotspot" data-spot="poles" style="--pad:26" tabindex="0" role="button" aria-label="Reveal hidden part: The utility poles"
+              d="M10 828 L7 828 L6 825 L0 548 L0 72 L5 76 L15 80 L46 80 L48 81 L48 84 L45 86 L3 94 L2 107 L4 122 L43 114 L50 116 L50 121 L47 122 L6 133 L7 154 L50 152 L52 154 L52 158 L48 160 L10 166 L8 170 L10 179 L53 180 L54 181 L51 186 L12 194 L14 254 L28 256 L28 259 L25 260 L14 262 L14 271 L40 815 L10 828Z M301 612 L296 612 L296 604 L290 315 L263 316 L260 313 L262 310 L288 310 L290 308 L290 302 L258 300 L256 298 L258 296 L290 295 L288 211 L273 210 L272 207 L292 200 L300 204 L308 204 L312 208 L310 210 L296 211 L298 296 L330 296 L332 298 L330 302 L298 302 L299 308 L326 304 L330 307 L328 310 L298 314 L310 592 L310 604 L301 612Z M353 596 L349 596 L348 593 L346 358 L332 357 L333 352 L346 351 L346 317 L340 316 L338 313 L340 310 L345 310 L348 306 L354 310 L359 310 L360 313 L359 316 L354 316 L354 351 L372 350 L374 352 L372 356 L355 356 L354 366 L386 368 L385 372 L355 370 L354 374 L365 376 L400 377 L399 380 L356 380 L360 591 L353 596Z"/>
+        <path class="hotspot" data-spot="carriage" style="--pad:8" tabindex="0" role="button" aria-label="Reveal hidden part: The horse-drawn carriage"
+              d="M366 1004 L352 1004 L340 1000 L334 998 L326 989 L326 979 L330 968 L330 948 L324 927 L312 903 L310 890 L287 898 L280 894 L272 883 L272 842 L281 830 L289 826 L303 824 L316 828 L326 832 L344 852 L363 860 L386 862 L415 858 L437 858 L481 848 L536 828 L551 818 L570 816 L572 809 L570 776 L575 770 L609 768 L686 776 L696 778 L703 782 L712 792 L716 802 L716 825 L710 857 L726 860 L740 868 L752 882 L756 894 L758 922 L754 932 L756 943 L756 954 L752 971 L734 992 L715 1000 L694 1002 L668 994 L650 978 L646 968 L642 952 L630 962 L619 962 L607 958 L601 952 L596 966 L592 974 L581 984 L568 988 L541 986 L516 974 L499 972 L469 960 L461 960 L452 975 L441 986 L434 990 L413 990 L406 986 L398 976 L400 961 L414 939 L414 930 L409 930 L396 932 L392 932 L372 938 L372 957 L380 982 L380 990 L378 995 L366 1004Z"/>
+        <path class="hotspot" data-spot="people" style="--pad:16" tabindex="0" role="button" aria-label="Reveal hidden part: The people"
+              d="M240 774 L232 766 L230 740 L227 742 L222 741 L226 715 L228 708 L236 703 L234 693 L238 690 L244 692 L246 702 L256 715 L256 719 L252 723 L250 763 L248 769 L240 774Z M50 812 L42 806 L42 759 L36 754 L36 749 L38 744 L52 732 L52 722 L56 718 L63 718 L68 725 L64 758 L64 784 L66 801 L70 804 L70 807 L63 810 L56 805 L54 784 L54 805 L50 812Z M222 1056 L182 1056 L186 1029 L184 1005 L166 989 L166 983 L175 972 L185 968 L195 968 L200 971 L206 985 L202 992 L218 1030 L222 1056Z"/>
+          </svg>
+        </div>
+      </div>
+      <p class="progress" id="progress">0 of 5 revealed</p>
+    </section>
+
+  </main>
+</div>
+<script src="../js/nav.js"></script>
+<script src="../js/activity-1.js"></script>
+</body>
+</html>

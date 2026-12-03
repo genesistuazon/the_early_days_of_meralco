@@ -1,0 +1,59 @@
+/* activity.css - mechanics.html, activity-intro.html, activity-1/2/3.html */
+.split{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);column-gap:1vw;align-items:center}
+.split .copy{max-width:none}
+.split__right{justify-self:end;width:min(100%,800px)}
+
+/* ---- intro mini-activity (how would you reach your destination?) ---- */
+.act-card{opacity:0;transform:translateX(70px)}
+.act-card.is-in{animation:cardIn .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes cardIn{to{opacity:1;transform:none}}
+.act-card .kicker{margin-bottom:.2em}
+.choices{display:flex;gap:clamp(8px,1vw,16px);margin-top:clamp(16px,2.2vw,34px)}
+.choice{
+  flex:1 1 0;cursor:pointer;
+  font-family:var(--f-btn);font-size:clamp(10px,.92vw,15px);line-height:1.3;
+  background:var(--gold);color:var(--ink);
+  border:3px solid #f7eed8;box-shadow:0 0 0 1px var(--ink);
+  padding:1.1em .6em;min-height:4.4em;
+  transition:transform .12s, background .2s;
+}
+.choice:hover{background:#d7a53a;transform:translateY(-2px)}
+.outcome h2{margin-top:.5em}
+.outcome .cols{display:grid;grid-template-columns:1fr 1fr;gap:1.4em;margin-top:.8em}
+.outcome h3{font-family:var(--f-body);font-weight:400;color:#dcae48;font-size:clamp(12px,1.05vw,17px);margin-bottom:.35em}
+.outcome ol{padding-left:1.5em}
+.outcome .fact{margin-top:1.1em}
+.outcome .nudge{margin-top:1.3em;font-style:italic;color:#e3c27a}
+.is-hidden{display:none!important}
+.fade-swap{animation:swap .45s ease both}
+@keyframes swap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---- placeholder pages for the not-yet-final mini activities ---- */
+.activity-main{display:flex;flex-direction:column;justify-content:flex-start;padding-top:clamp(10px,1.6vw,24px)}
+.activity-main .station-head{max-width:min(60vw,820px)}
+.activity-stage{
+  margin-top:clamp(14px,1.8vw,26px);
+  width:min(72vw,1000px);min-height:min(48vh,420px);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.activity-stage .card{padding:clamp(24px,3vw,48px);width:100%}
+.activity-stage p{max-width:34em;margin:.5em auto 0}
+
+@media (max-width:900px){
+  .split{grid-template-columns:1fr;row-gap:0rem}
+  .split__right{justify-self:stretch;width:80%}
+  .choices{flex-direction:column}
+  .outcome .cols{grid-template-columns:1fr}
+  .activity-stage{width:100%}
+  .activity-main .station-head{max-width:none}
+}
+
+.split{grid-template-columns:minmax(0,1fr) min(640px,46vw)}   /* card = original 640px, text gets all the rest */
+.split__right{width:100%}
+.split .copy{max-width:min(100%,44vw)}                        /* stops lines from getting too long on big screens */
+
+.split__right .card .kicker{font-size:calc(clamp(10px,.95vw,15px) * var(--ui))}
+.split__right .card h2{font-size:calc(clamp(17px,1.65vw,27px) * var(--ui))}
+.split__right .card p,
+.split__right .card li{font-size:calc(clamp(12px,1vw,16px) * var(--ui))}
+.split__right .outcome h3{font-size:calc(clamp(12px,1.05vw,17px) * var(--ui))}

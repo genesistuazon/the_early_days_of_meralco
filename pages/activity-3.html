@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 3 Activity | The Early Days of Meralco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Playfair+Display:wght@700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/activity-3.css">
+</head>
+<body>
+<div class="frame-lines" aria-hidden="true"></div>
+<div class="page page--fit">
+  <script src="../js/header.js" data-root="../"></script>
+
+  <main class="exp" id="exp" data-view="lineup">
+
+    <!-- ============ VIEW 1: the lineup (and the final reveal) ============ -->
+    <section class="lineup-view" id="lineup-view">
+      <div class="ask">
+        <h2 class="ask__title" id="ask-title">Who do you think benefited the most with the tranvía system?</h2>
+        <p class="ask__hint" id="ask-hint">Click on each person to <u>literally</u> hear their thoughts&hellip;</p>
+        <p class="ask__count" id="ask-count" aria-live="polite"></p>
+        <button class="btn btn--sm" id="reveal" type="button" hidden>Reveal</button>
+        <p class="ask__answer" id="answer" hidden>All of them!</p>
+        <button class="btn" id="finish" type="button" data-go="destination.html" hidden>Continue</button>
+      </div>
+
+      <div class="lineup" id="lineup">
+        <button class="person" type="button" data-id="commuter" style="--k:1.0;--s:0.135;--asp:0.3714" aria-label="Filipino Commuter. Click to hear their thoughts.">
+          <img src="../assets/images/expansion/person-commuter.webp" alt="" draggable="false">
+          <!-- IMAGE MAP: invisible clickable outline of this person (same pixel box as the picture) -->
+          <svg class="person__hit" viewBox="0 0 179 482" preserveAspectRatio="none" aria-hidden="true"><path d="M85 480 L76 478 L64 461 L62 453 L64 437 L60 428 L58 402 L52 386 L44 320 L38 289 L28 261 L26 239 L12 250 L8 248 L2 204 L2 188 L14 147 L20 107 L30 92 L50 84 L60 78 L60 71 L50 54 L42 48 L40 36 L44 30 L46 14 L53 4 L59 2 L75 2 L88 6 L104 25 L106 41 L94 57 L92 63 L94 75 L123 84 L138 96 L162 139 L170 160 L174 182 L176 185 L176 206 L172 208 L166 225 L148 244 L140 277 L144 298 L142 327 L146 341 L148 387 L152 424 L150 474 L147 478 L134 476 L118 457 L114 450 L106 407 L98 342 L89 304 L98 353 L96 378 L104 436 L98 459 L92 472 L85 480Z M142 187 L142 168 L132 158 L128 164 L130 173 L142 187Z M40 188 L38 184 L36 187 L40 188Z M38 200 L38 196 L36 199 L38 200Z M142 235 L141 230 L142 235Z"/></svg>
+          <span class="person__check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="person" type="button" data-id="suburban" style="--k:1.0;--s:0.195;--asp:0.5360" aria-label="Suburban Resident. Click to hear their thoughts.">
+          <img src="../assets/images/expansion/person-suburban.webp" alt="" draggable="false">
+          <!-- IMAGE MAP: invisible clickable outline of this person (same pixel box as the picture) -->
+          <svg class="person__hit" viewBox="0 0 313 584" preserveAspectRatio="none" aria-hidden="true"><path d="M244 582 L227 582 L206 578 L172 560 L145 570 L129 570 L114 564 L101 544 L84 538 L78 533 L78 516 L68 494 L64 365 L35 360 L24 351 L32 321 L27 312 L14 304 L14 301 L36 285 L40 275 L42 260 L9 256 L2 252 L4 215 L2 165 L4 156 L11 150 L27 144 L34 130 L47 120 L65 110 L86 105 L74 80 L67 78 L62 72 L60 58 L64 54 L64 45 L70 30 L80 10 L89 2 L102 4 L113 10 L128 29 L134 41 L140 46 L138 63 L130 72 L126 83 L128 88 L160 98 L185 116 L203 116 L218 128 L234 161 L250 206 L254 231 L249 238 L234 248 L194 261 L208 276 L218 297 L238 360 L240 392 L258 431 L304 538 L310 547 L310 552 L304 561 L292 570 L244 582Z M76 255 L78 239 L77 228 L72 244 L74 254 L76 255Z M68 350 L80 291 L79 258 L73 262 L64 260 L60 266 L52 286 L52 301 L44 312 L46 322 L58 335 L64 349 L68 350Z"/></svg>
+          <span class="person__check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="person" type="button" data-id="merchant" style="--k:0.92;--s:0.245;--asp:0.7129" aria-label="Filipino Merchant. Click to hear their thoughts.">
+          <img src="../assets/images/expansion/person-merchant.webp" alt="" draggable="false">
+          <!-- IMAGE MAP: invisible clickable outline of this person (same pixel box as the picture) -->
+          <svg class="person__hit" viewBox="0 0 221 310" preserveAspectRatio="none" aria-hidden="true"><path d="M98 306 L87 306 L80 302 L84 292 L84 280 L77 252 L46 256 L22 254 L20 234 L14 211 L2 189 L10 173 L16 134 L26 87 L26 84 L12 84 L10 76 L23 64 L48 52 L44 43 L34 38 L32 28 L38 25 L40 19 L42 6 L53 2 L66 8 L74 16 L84 20 L84 23 L80 29 L74 42 L76 48 L81 54 L105 46 L110 36 L115 30 L121 28 L124 28 L135 40 L143 38 L145 40 L151 38 L156 39 L152 42 L174 86 L186 105 L196 133 L202 139 L206 152 L214 159 L218 175 L216 204 L216 237 L214 256 L207 266 L190 272 L165 274 L152 272 L137 274 L130 270 L122 248 L116 209 L110 195 L104 189 L96 204 L96 215 L104 250 L112 270 L112 291 L110 299 L104 304 L98 306Z M140 49 L141 46 L138 48 L140 49Z M122 66 L124 50 L104 54 L122 66Z M62 155 L68 125 L66 108 L58 94 L50 86 L40 82 L62 155Z M116 140 L130 87 L126 84 L114 85 L116 140Z M176 94 L174 93 L176 94Z M192 130 L184 107 L176 96 L184 118 L192 130Z M42 168 L41 164 L40 168 L42 168Z M140 196 L136 196 L140 196Z M148 259 L146 259 L148 259Z"/></svg>
+          <span class="person__check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="person" type="button" data-id="official" style="--k:1.0;--s:0.175;--asp:0.4857" aria-label="American Official. Click to hear their thoughts.">
+          <img src="../assets/images/expansion/person-official.webp" alt="" draggable="false">
+          <!-- IMAGE MAP: invisible clickable outline of this person (same pixel box as the picture) -->
+          <svg class="person__hit" viewBox="0 0 357 735" preserveAspectRatio="none" aria-hidden="true"><path d="M281 732 L123 730 L105 730 L102 727 L90 536 L74 569 L69 574 L62 574 L62 586 L50 622 L37 626 L21 626 L17 624 L7 626 L2 621 L6 595 L26 559 L24 552 L36 509 L48 482 L74 389 L98 313 L110 235 L116 223 L124 214 L159 194 L176 177 L180 151 L170 148 L164 140 L154 97 L154 86 L148 79 L146 68 L148 54 L158 46 L172 11 L179 6 L192 2 L227 8 L249 18 L262 30 L272 44 L274 51 L282 58 L284 63 L282 86 L272 100 L254 115 L250 140 L256 154 L263 166 L269 166 L284 182 L300 190 L328 208 L342 247 L346 264 L346 290 L352 343 L350 357 L354 375 L354 444 L348 468 L326 525 L308 583 L294 598 L288 665 L288 718 L286 730 L281 732Z M276 421 L278 419 L274 414 L276 421Z M32 617 L38 610 L37 604 L33 604 L28 612 L28 616 L32 617Z"/></svg>
+          <span class="person__check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="person" type="button" data-id="investor" style="--k:0.99;--s:0.17;--asp:0.4613" aria-label="American Investor. Click to hear their thoughts.">
+          <img src="../assets/images/expansion/person-investor.webp" alt="" draggable="false">
+          <!-- IMAGE MAP: invisible clickable outline of this person (same pixel box as the picture) -->
+          <svg class="person__hit" viewBox="0 0 280 607" preserveAspectRatio="none" aria-hidden="true"><path d="M11 604 L5 604 L2 596 L7 590 L26 582 L44 533 L43 530 L39 530 L35 528 L30 518 L38 498 L48 405 L62 382 L88 353 L92 341 L98 316 L108 285 L124 245 L124 199 L106 219 L102 228 L96 231 L92 241 L95 270 L92 270 L89 262 L86 270 L82 266 L71 266 L64 263 L62 250 L52 248 L50 240 L52 217 L66 200 L70 191 L94 163 L110 129 L120 120 L134 112 L138 106 L140 84 L138 77 L130 63 L116 52 L116 40 L124 34 L120 23 L122 15 L126 10 L145 2 L164 2 L172 6 L180 13 L184 21 L184 34 L188 41 L186 50 L178 63 L178 76 L192 94 L224 104 L234 113 L240 130 L250 144 L270 184 L276 220 L276 248 L272 272 L262 297 L252 314 L241 312 L238 321 L233 324 L207 326 L180 360 L163 368 L151 368 L148 372 L138 431 L118 514 L106 576 L87 590 L77 594 L52 596 L39 602 L11 604Z M222 261 L230 245 L226 233 L225 206 L220 243 L220 255 L220 261 L222 261Z M64 529 L63 526 L58 529 L64 529Z"/></svg>
+          <span class="person__check" aria-hidden="true">&#10003;</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ VIEW 2: one person's thoughts ============ -->
+    <section class="focus-view" id="focus-view" hidden aria-live="polite">
+      <img class="focus__person" id="f-img" src="" alt="" draggable="false">
+      <p class="nametag" id="f-name"></p>
+
+      <div class="focus__right">
+        <div class="bubble" id="bubble">
+          <div class="bubble__wrap" id="bubble-wrap">
+            <img class="bubble__dots" src="../assets/images/expansion/bubble-dots.webp" alt="" draggable="false">
+            <img class="bubble__cloud" src="../assets/images/expansion/bubble.webp" alt="" draggable="false">
+            <blockquote class="bubble__text" id="f-quote"></blockquote>
+          </div>
+        </div>
+        <div class="focus__actions">
+          <button class="btn btn--sm" id="hear" type="button">Hear my thoughts</button>
+          <button class="btn btn--sm" id="back" type="button">Go back</button>
+        </div>
+        <p class="focus__note" id="f-note" hidden></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="../js/nav.js"></script>
+<script src="../js/activity-3-content.js"></script>
+<script src="../js/activity-3.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+/* activity-3.css - pages/activity-3.html (Station 3: five perspectives) */
+.exp{height:100%;display:flex;flex-direction:column;min-height:0;position:relative}
+.exp [hidden]{display:none!important}
+.exp__head{padding-top:clamp(8px,1vw,16px);position:relative;z-index:6}
+.exp__title{font-family:var(--f-title);font-weight:700;text-transform:uppercase;font-size:clamp(26px,3.3vw,52px);line-height:1.05}
+
+/* the two views share the area under the header; the people bleed to the frame edges */
+.lineup-view,.focus-view{
+  position:absolute;left:calc(-1 * clamp(30px,5vw,78px));right:calc(-1 * clamp(30px,5vw,78px));
+  top:0;bottom:calc(-1 * clamp(24px,3vw,44px));
+}
+.lineup-view{animation:viewIn .6s ease both}
+.focus-view{animation:viewIn .6s ease both}
+.lineup-view.is-out,.focus-view.is-out{animation:viewOut .35s ease both}
+@keyframes viewIn{from{opacity:0}to{opacity:1}}
+@keyframes viewOut{to{opacity:0;transform:translateY(8px)}}
+
+/* ---------- lineup view ---------- */
+.ask{position:absolute;left:0;right:0;top:clamp(6px,1vw,16px);text-align:center;z-index:5;padding:0 clamp(30px,5vw,78px);display:flex;flex-direction:column;align-items:center}
+.ask__title{
+  font-family:var(--f-title);font-weight:700;text-transform:uppercase;letter-spacing:-.005em;
+  font-size:clamp(18px,2.25vw,38px);line-height:1.12;max-width:22em;transition:opacity .4s,transform .4s;
+}
+.ask__hint{font-family:var(--f-btn);color:var(--red);font-size:clamp(10px,1.12vw,18px);margin-top:.9em}
+.ask__hint u{text-underline-offset:3px}
+.ask__count{font-family:var(--f-btn);font-size:clamp(9px,.82vw,13px);color:#6b5530;margin-top:.5em;min-height:1.2em}
+.ask .btn{margin-top:.8em}
+.ask .btn:not([hidden]){animation:pop .5s cubic-bezier(.2,.9,.3,1.2) both}
+.ask__answer{
+  font-family:var(--f-btn);color:var(--red);text-transform:uppercase;
+  font-size:clamp(20px,3.1vw,52px);line-height:1.1;margin-top:.35em;
+}
+.ask__answer:not([hidden]){animation:stamp .7s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes stamp{from{opacity:0;transform:scale(1.5) rotate(-2deg)}to{opacity:1;transform:none}}
+.exp[data-phase="answer"] .ask__title{font-weight:900;font-size:clamp(24px,3.9vw,64px);letter-spacing:-.02em}
+
+.lineup{
+  position:absolute;left:0;right:0;bottom:0;height:72%;container-type:size;
+  display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 clamp(4px,1vw,16px);
+}
+.person{
+  position:relative;flex:none;border:0;background:none;padding:0;margin:0;cursor:pointer;pointer-events:none;
+  height:min(calc(var(--k) * 100cqh), calc(var(--s) * 100cqw / var(--asp)));
+  aspect-ratio:var(--asp);
+}
+.person img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;transition:filter .25s ease, scale .25s ease;transform-origin:50% 100%}
+.person__hit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.person__hit path{fill:transparent;stroke:transparent;stroke-width:10;stroke-linejoin:round;pointer-events:all;cursor:pointer}
+.person.is-hover img,.person:focus-visible img{
+  scale:1.025;
+  filter:drop-shadow(0 0 2px #fff2b8) drop-shadow(0 0 7px #ffc02e) drop-shadow(0 0 16px rgba(255,170,0,.85));
+}
+.person:focus-visible{outline:none}
+.person__check{
+  position:absolute;left:50%;top:-1.2%;translate:-50% 0;width:clamp(20px,2.1vw,34px);aspect-ratio:1;border-radius:50%;
+  background:#0b6a1c;color:#fff;border:2px solid #fff;display:grid;place-items:center;font-family:var(--f-btn);font-size:clamp(10px,1vw,16px);
+  box-shadow:0 2px 6px rgba(0,0,0,.4);opacity:0;transform:scale(.4);transition:opacity .3s,transform .3s;pointer-events:none;
+}
+.person.is-heard .person__check{opacity:1;transform:none}
+.exp[data-phase="answer"] .person__check{opacity:0}
+
+/* the reveal: everyone lights up together */
+.lineup.is-lit .person img{animation:glowAll 1.9s ease-in-out infinite}
+.lineup.is-lit .person:nth-child(2) img{animation-delay:.15s}.lineup.is-lit .person:nth-child(3) img{animation-delay:.3s}
+.lineup.is-lit .person:nth-child(4) img{animation-delay:.45s}.lineup.is-lit .person:nth-child(5) img{animation-delay:.6s}
+@keyframes glowAll{
+  0%,100%{filter:drop-shadow(0 0 2px #fff2b8) drop-shadow(0 0 6px #ffc02e)}
+  50%{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 12px #ffc02e) drop-shadow(0 0 26px rgba(255,170,0,.9))}
+}
+.lineup.is-lit .person{pointer-events:none}
+.lineup.is-lit .person__hit path{pointer-events:none}
+
+/* ---------- focus view (one person's thoughts) ---------- */
+.focus__person{
+  position:absolute;left:var(--fx,6%);bottom:-6%;height:var(--fh,106%);width:auto;max-width:56%;object-fit:contain;object-position:bottom left;
+  user-select:none;animation:personIn .7s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes personIn{from{opacity:0;transform:translateX(-50px)}to{opacity:1;transform:none}}
+.nametag{
+  position:absolute;left:calc(var(--fx,6%) + 3%);bottom:var(--tag,12%);z-index:3;
+  background:#130d09;color:#fff;border:2px solid var(--gold);
+  font-family:var(--f-btn);font-size:clamp(11px,1.15vw,19px);letter-spacing:.05em;padding:.55em 1.5em;
+  animation:pop .5s .25s cubic-bezier(.2,.9,.3,1.2) both;
+}
+.focus__right{
+  position:absolute;left:38%;right:clamp(30px,5vw,78px);top:2%;bottom:clamp(24px,3vw,44px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.2vw,20px);
+}
+.bubble{position:relative;width:min(100%,calc((100vh - 230px) * 1.5));aspect-ratio:1 / .66;container-type:inline-size}
+.bubble__cloud{position:absolute;right:0;bottom:0;width:78%;height:auto;animation:cloudIn .65s .15s cubic-bezier(.2,.9,.3,1.2) both;transform-origin:70% 60%}
+.bubble__dots{position:absolute;left:0;top:5%;width:28%;height:auto;animation:dotsIn .6s .35s ease both;transform-origin:0 60%}
+@keyframes cloudIn{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+@keyframes dotsIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.bubble__text{
+  position:absolute;left:37.5%;right:14%;top:26%;bottom:22%;margin:0;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:var(--f-body);font-style:italic;color:var(--ink);line-height:1.27;
+  font-size:clamp(11px,3.45cqw,30px);animation:swap .6s .5s ease both;
+}
+.bubble__text span{display:block}
+.bubble__text.is-long{font-size:clamp(10px,2.7cqw,23px)}
+@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.focus__actions{display:flex;gap:clamp(10px,1.6vw,26px);justify-content:center;animation:swap .6s .6s ease both}
+.focus__note{font-family:var(--f-btn);font-size:clamp(9px,.8vw,12px);color:var(--red);text-align:center;max-width:36em}
+
+/* while the voice is playing the cloud "speaks" */
+.focus-view.is-speaking .bubble__cloud{animation:speak 1s ease-in-out infinite}
+.focus-view.is-speaking .bubble__dots{animation:dotsPulse 1s ease-in-out infinite}
+@keyframes speak{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@keyframes dotsPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+#hear.is-playing{background:#1d130d}
+
+@media (max-width:900px){
+  .exp{height:auto;min-height:calc(100vh - 120px)}
+  .lineup-view,.focus-view{position:relative;left:0;right:0;bottom:auto;top:auto;margin:0 calc(-1 * clamp(30px,5vw,78px))}
+  .ask{position:static;padding:1rem clamp(30px,5vw,78px) 0}
+  .lineup{position:relative;height:auto;container-type:normal;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:0 2vw;margin-top:1.5rem}
+  .person{height:min(58vw,300px);--s:1}
+  .lineup-view{margin-bottom:0;padding-bottom:2.2rem}
+  .focus-view{min-height:calc(100vh - 140px);display:flex;flex-direction:column}
+  .focus__person{position:relative;left:0;bottom:0;height:min(80vw,420px);align-self:flex-start;margin-left:4%}
+  .nametag{position:relative;left:0;bottom:0;align-self:flex-start;margin:-3rem 0 1rem 6%}
+  .focus__right{position:relative;left:0;right:0;top:0;bottom:0;padding:0 clamp(30px,5vw,78px) 2rem}
+  .bubble{width:100%}
+}
+
+/* ---- lineup: people placed exactly like the Canva design (1440 x 810 canvas) ----
+   --dp = one pixel of the design, scaled to the screen. To nudge a person, change their numbers below:
+   --l  = distance from the left edge of the design   --ph = height   --b = distance from the bottom (negative = cropped by the bottom) */
+@media (min-width:901px){
+  .lineup{
+    --dp:min(.12346vh,.069444vw);
+    left:50%;right:auto;bottom:0;margin-left:calc(-720 * var(--dp));
+    width:calc(1440 * var(--dp));height:calc(810 * var(--dp));
+    display:block;padding:0;container-type:normal;
+  }
+  .person{position:absolute;margin:0;left:calc(var(--l) * var(--dp));bottom:calc(var(--b) * var(--dp));height:calc(var(--ph) * var(--dp))}
+  .person[data-id="merchant"] {--l:521; --b:-86;  --ph:607; z-index:1}   /* stands behind the others, like the design */
+  .person[data-id="commuter"] {--l:26;  --b:-132; --ph:651; z-index:2}
+  .person[data-id="suburban"] {--l:265; --b:-123; --ph:645; z-index:3}
+  .person[data-id="official"] {--l:851; --b:-44;  --ph:557; z-index:4}
+  .person[data-id="investor"] {--l:1024;--b:-350; --ph:875; z-index:5}
+}
+
+/* ---- thought bubble: dots lead into the cloud, text sits in the middle of the cloud ---- */
+.bubble__dots{left:.5%;top:34%;width:24%;scale:1 -1}      /* flipped so the trail runs from the cloud toward the person's head */
+.bubble__text{left:35.7%;right:20.3%;top:30.8%;bottom:32.7%}
+.bubble__text.is-long{font-size:inherit}                    /* the font size is now fitted automatically (see fitQuote in activity-3.js) */
+.focus__person{bottom:var(--fb,-6%)}                       /* bigger people, feet cropped by the bottom edge */
+.focus__right{left:42%}                                    /* a little more room on the left for the bigger people */
+@media (max-width:900px){ .focus__person{bottom:0} .focus__right{left:0} }
+
+/* ---- bubble v2: cloud, dots and text all live in ONE box that has the cloud's exact proportions,
+        so the text and dots can never drift away from the cloud whatever the screen size ---- */
+.bubble{flex:none}
+.bubble__wrap{position:absolute;right:0.35;bottom:0;width:78%;aspect-ratio:1093 / 862;container-type:inline-size}
+.bubble__wrap .bubble__cloud{position:absolute;left:0;top:0;right:auto;bottom:auto;width:100%;height:100%}
+.bubble__wrap .bubble__dots{left:-29.5%;top:29.6%;width:30.8%}
+.bubble__wrap .bubble__text{left:23%;right:22.2%;top:34%;bottom:35%;font-size:5.4cqw}
+/* name tag: centered under/over the person (the exact spot is set by fitQuote/placeTag in activity-3.js) */
+@media (min-width:901px){ .nametag{left:var(--nx,16%);translate:-50% 0} }

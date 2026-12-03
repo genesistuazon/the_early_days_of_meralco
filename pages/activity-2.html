@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 2 Activity | The Early Days of Meralco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Playfair+Display:wght@700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/activity-2.css">
+</head>
+<body>
+<div class="frame-lines" aria-hidden="true"></div>
+<div class="page page--fit">
+  <script src="../js/header.js" data-root="../"></script>
+
+  <main class="est" id="est">
+
+    <div class="est__msg"><p class="feedback" id="feedback" aria-live="polite"></p></div>
+    <div class="stages">
+
+      <!-- ============ STAGE 1 : multiple choice ============ -->
+      <section class="stage" id="stage-1">
+        <article class="card card--left">
+          <p class="kicker">Stage 1</p>
+          <h2 class="stage__name">American Colonial Legal Framework</h2>
+          <p class="stage__prompt">After Spanish rule ended, Manila’s street railway stalled amid political uncertainty. How did American colonial authorities create a legal pathway for a modern electric street railway and power system?</p>
+          <p class="stage__clue">Clue: Choose the button for the 1902 Philippine Commission law authorizing competitive franchises up to 50 years, followed by the March 24, 1903 municipal ordinance awarding the franchise to Charles M. Swift.</p>
+        </article>
+        <article class="card card--right">
+          <div class="opts" id="s1-options"></div>
+        </article>
+      </section>
+
+      <!-- ============ STAGE 2 : drag and drop ============ -->
+      <section class="stage" id="stage-2" hidden>
+        <article class="card card--left">
+          <p class="kicker">Stage 2</p>
+          <h2 class="stage__name">Private Investment &amp; Utility Consolidation</h2>
+          <p class="stage__prompt">A franchise alone does not lay tracks or generate electricity. Pair each corporate or engineering element with how it helped build Meralco between 1903 and 1904.</p>
+          <p class="stage__clue">Clue: Connect private capital and engineering execution with absorbing existing lighting and Spanish-era streetcar assets to build a unified dual-revenue utility.</p>
+        </article>
+        <article class="card card--right dnd">
+          <div class="tray" id="s2-tray"></div>
+          <div class="pairs" id="s2-pairs"></div>
+        </article>
+      </section>
+
+      <!-- ============ STAGE 3 : click the corridors ============ -->
+      <section class="stage" id="stage-3" hidden>
+        <article class="card card--left">
+          <p class="kicker">Stage 3</p>
+          <h2 class="stage__name">Commercial Corridors &amp; District Links</h2>
+          <p class="stage__prompt">Click the three corridor clusters on the Manila map to see how the initial electric network connected commercial hubs, river/port trade, agricultural distribution points, and residential districts.</p>
+          <p class="stage__clue">Clue: Look for connections linking business/administrative centers across the Pasig River and northward through dense neighborhoods and trade/transfer nodes.</p>
+        </article>
+        <article class="card card--right mapcard">
+          <div class="mapwrap">
+            <img class="map" src="../assets/images/establishment/tramvias-map.jpg" alt="Old map titled Tramvias de Manila with the tram routes drawn in black" draggable="false">
+
+            <!-- IMAGE MAP: the invisible clickable shapes (800 x 465 = the map's own pixel size).
+                 left = Tondo-Sampaloc route, right = Binondo-Intramuros-Malate route, bay = Bahia de Manila -->
+            <svg class="routes" viewBox="0 0 800 465" preserveAspectRatio="none" aria-label="Clickable tram corridors">
+              <defs>
+                <path id="shape-bay"   d="M799 464 L0 464 L0 262 L49 262 L51 278 L77 282 L126 312 L165 326 L188 338 L204 361 L206 380 L245 380 L247 384 L373 382 L379 386 L406 386 L424 392 L467 392 L514 398 L516 400 L529 404 L622 420 L799 444 L799 464Z"/>
+                <path id="shape-left"  d="M250 330 L213 330 L208 325 L208 303 L205 288 L192 292 L170 296 L162 296 L155 288 L125 292 L107 292 L104 290 L104 286 L100 283 L100 280 L103 278 L109 278 L112 281 L113 284 L158 280 L164 285 L165 288 L185 286 L202 280 L211 280 L214 283 L214 291 L216 296 L216 320 L238 322 L246 320 L248 314 L248 270 L252 260 L258 254 L260 250 L262 248 L294 250 L312 250 L314 243 L312 240 L310 231 L310 196 L312 194 L316 194 L320 185 L344 162 L355 162 L366 154 L372 142 L374 127 L374 118 L382 95 L388 86 L394 83 L386 68 L386 29 L402 18 L405 18 L425 4 L428 4 L430 6 L430 9 L427 12 L412 24 L408 24 L396 33 L394 66 L400 74 L402 84 L396 92 L394 92 L390 95 L384 119 L382 140 L376 152 L376 155 L352 176 L346 183 L346 186 L338 192 L333 198 L330 198 L325 202 L318 202 L318 216 L322 244 L330 248 L330 255 L321 254 L319 252 L315 258 L310 260 L275 256 L263 258 L258 269 L254 325 L250 330Z M342 176 L344 172 L342 176Z M336 183 L337 180 L334 182 L335 184 L336 183Z M328 190 L331 186 L328 189 L328 190Z"/>
+                <path id="shape-right" d="M693 416 L654 410 L637 404 L631 404 L627 402 L622 400 L592 396 L576 390 L566 388 L560 388 L550 386 L539 386 L532 382 L521 382 L511 378 L503 378 L498 376 L482 374 L468 368 L466 366 L466 358 L468 345 L470 343 L466 340 L466 313 L456 299 L445 286 L429 276 L420 269 L420 264 L426 255 L410 244 L406 242 L394 234 L378 234 L364 230 L362 230 L362 239 L358 245 L348 254 L353 258 L367 262 L379 268 L384 273 L384 278 L380 285 L380 294 L383 302 L414 302 L418 305 L418 336 L415 340 L409 342 L385 342 L348 348 L337 348 L331 350 L308 352 L304 348 L304 337 L308 332 L344 328 L346 323 L346 295 L340 292 L332 286 L338 259 L330 256 L330 248 L342 249 L346 237 L346 233 L353 222 L366 222 L382 226 L395 226 L414 238 L418 238 L436 253 L436 256 L428 266 L449 278 L464 296 L472 308 L474 340 L472 342 L476 345 L474 362 L485 366 L493 366 L518 372 L531 374 L545 378 L553 378 L573 382 L579 382 L591 388 L625 392 L656 402 L676 404 L682 406 L686 404 L696 410 L696 413 L693 416Z M320 342 L345 340 L379 334 L409 332 L408 310 L379 312 L374 307 L372 298 L372 285 L374 276 L353 266 L350 264 L347 264 L346 265 L342 282 L354 291 L356 332 L352 336 L312 341 L312 342 L320 342Z M331 328 L328 328 L326 326 L326 323 L328 320 L331 320 L334 323 L334 326 L331 328Z"/>
+              </defs>
+              <g class="corridor corridor--bay" data-corridor="bay" tabindex="0" role="button" aria-label="Corridor: Bahia de Manila">
+                <use class="lit" href="#shape-bay"/><use class="hit" href="#shape-bay"/>
+              </g>
+              <g class="corridor" data-corridor="left" tabindex="0" role="button" aria-label="Corridor: the route on the left (Tondo to Sampaloc)">
+                <use class="lit" href="#shape-left"/><use class="hit" href="#shape-left"/>
+              </g>
+              <g class="corridor" data-corridor="right" tabindex="0" role="button" aria-label="Corridor: the route on the right (Binondo, Intramuros to Malate)">
+                <use class="lit" href="#shape-right"/><use class="hit" href="#shape-right"/>
+              </g>
+            </svg>
+          </div>
+          <!-- explainer pop-ups (text comes from js/activity-2-content.js) -->
+          <aside class="explainer explainer--left"  data-corridor="left"  hidden><h4></h4><p></p></aside>
+          <aside class="explainer explainer--right" data-corridor="right" hidden><h4></h4><p></p></aside>
+          <aside class="explainer explainer--bay"   data-corridor="bay"   hidden><h4></h4><p></p></aside>
+        </article>
+      </section>
+
+      <!-- ============ STAGE 4 : check the right boxes ============ -->
+      <section class="stage" id="stage-4" hidden>
+        <article class="card card--left">
+          <p class="kicker">Stage 4</p>
+          <h2 class="stage__name">Urban Mobility &amp; Electric Service Launch</h2>
+          <p class="stage__prompt">With 219,928 residents recorded in Manila in the 1903 Census and only an average of 10 daily streetcars operating in 1902, verify the technical and service specs to launch electric service in April 1905.</p>
+          <p class="stage__clue">Clue: Check all four accurate readiness items to energize the Master Switch and inaugurate Meralco’s electric streetcar service.</p>
+        </article>
+        <article class="card card--right">
+          <div class="checks" id="s4-checks"></div>
+        </article>
+      </section>
+    </div>
+
+    <footer class="est__foot">
+      <button class="btn btn--sm" id="continue" type="button" hidden>Continue</button>
+    </footer>
+  </main>
+</div>
+
+<!-- case-file pop-up (after stages 2 and 3) -->
+<div class="casefile" id="casefile" role="dialog" aria-modal="true" aria-labelledby="cf-title" hidden>
+  <article class="casefile__sheet">
+    <p class="casefile__tag">Case file</p>
+    <h2 class="casefile__lead" id="cf-lead"></h2>
+    <h3 class="casefile__title" id="cf-title"></h3>
+    <div class="casefile__body" id="cf-body"></div>
+    <button class="btn btn--sm" id="cf-next" type="button">Continue</button>
+  </article>
+</div>
+
+<!-- stage 4 finale: the light animation + reading text + "service inaugurated" -->
+<div class="launch" id="launch" hidden>
+  <canvas id="launch-fx" aria-hidden="true"></canvas>
+  <div class="launch__flash" id="flash" aria-hidden="true"></div>
+
+  <section class="launch__card" id="read-card" aria-live="polite">
+    <p class="launch__eyebrow" id="read-eyebrow"></p>
+    <h2 id="read-title"></h2>
+    <div class="launch__body" id="read-body"></div>
+    <div class="charge" aria-hidden="true"><span>Charging the Master Switch&hellip;</span><div class="charge__bar"><i id="charge-fill"></i></div></div>
+  </section>
+
+  <section class="launch__card launch__card--final" id="final-card" hidden>
+    <h2 id="final-title"></h2>
+    <p id="final-text"></p>
+    <button class="btn" id="final-btn" type="button"></button>
+  </section>
+</div>
+
+<script src="../js/nav.js"></script>
+<script src="../js/activity-2-content.js"></script>
+<script src="../js/activity-2.js"></script>
+</body>
+</html>
